@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="20"
+      style="-fx-background-color: #1A1A1A;"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ctrlaltquest.controller.SplashController">
+
+    <!-- EL fx:id DEBE LLAMARSE Igual que en el controller -->
+    <ImageView fx:id="logoView"
+               fitWidth="300"
+               preserveRatio="true" />
+
+    <ProgressBar fx:id="progressBar"
+                 prefWidth="300"
+                 style="-fx-accent: #8A2BE2;" />
+
+</VBox>

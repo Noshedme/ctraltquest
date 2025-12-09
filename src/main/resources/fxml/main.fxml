@@ -2,17 +2,30 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
 
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ctrlaltquest.javafx.MainSceneController">
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ctrlaltquest.javafx.MainSceneController"
+      spacing="10" alignment="CENTER">
+
     <Label text="Ctrl+Alt+Quest Dashboard" />
-    <HBox>
-        <ImageView fx:id="avatarImage" fitHeight="100" fitWidth="100" />
-        <VBox>
-            <Label fx:id="usernameLabel" />
-            <ProgressBar fx:id="xpBar" progress="0.0" />  <!-- Animar para dinamismo -->
-            <Label fx:id="levelLabel" />
+
+    <HBox spacing="10" alignment="CENTER">
+        <ImageView fx:id="avatarImage"
+                   fitHeight="100"
+                   fitWidth="100" />
+
+        <VBox spacing="5">
+            <Label fx:id="usernameLabel" text="User" />
+            <ProgressBar fx:id="xpBar" progress="0.0" />
+            <Label fx:id="levelLabel" text="Level 1" />
         </VBox>
     </HBox>
-    <ListView fx:id="missionsList" />  <!-- Interactivo: click para details -->
-    <Button text="Start Monitoring" onAction="#startMonitoring" />  <!-- Botón interactivo -->
+
+    <ListView fx:id="missionsList" prefHeight="200" />
+
+    <Button text="Start Monitoring" onAction="#startMonitoring" />
+
 </VBox>
