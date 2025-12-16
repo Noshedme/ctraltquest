@@ -5,21 +5,31 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.geometry.Pos?>
 
-<VBox spacing="15" alignment="CENTER" xmlns:fx="http://javafx.com/fxml"
+<VBox spacing="15" alignment="CENTER"
+      xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.ctrlaltquest.controller.LoginController">
 
     <padding>
         <Insets top="40" bottom="40" left="40" right="40"/>
     </padding>
 
-    <Label text="Ctrl+Alt+Quest" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+    <Label text="Ctrl+Alt+Quest"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
 
     <TextField fx:id="usernameField" promptText="Usuario"/>
     <PasswordField fx:id="passwordField" promptText="Contraseña"/>
 
-    <Button text="Iniciar Sesión" onAction="#onLogin"/>
+    <!-- 🔊 añadimos fx:id -->
+    <Button fx:id="loginButton"
+            text="Iniciar Sesión"
+            onAction="#onLogin"/>
 
-    <Hyperlink text="Crear cuenta" onAction="#onRegister"/>
-    <Hyperlink text="Recuperar contraseña" onAction="#onRecover"/>
+    <Hyperlink fx:id="registerLink"
+               text="Crear cuenta"
+               onAction="#onRegister"/>
+
+    <Hyperlink fx:id="recoverLink"
+               text="Recuperar contraseña"
+               onAction="#onRecover"/>
 
 </VBox>

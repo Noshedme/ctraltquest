@@ -74,6 +74,13 @@
             <version>${javafx.version}</version>
         </dependency>
 
+        <!-- ================ MEDIA ================ -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-media</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+
         <!-- ⚠️ NO incluir javafx-graphics, rompe Windows -->
 
         <!-- JNA (para leer procesos activos de Windows) -->
@@ -148,12 +155,6 @@
                 <configuration>
                     <mainClass>com.ctrlaltquest.CtrlAltQuestApplication</mainClass>
 
-                    <!-- 🔥 Esto es LO QUE FALTABA -->
-                    <modules>
-                        <module>javafx.controls</module>
-                        <module>javafx.fxml</module>
-                        <module>javafx.graphics</module>
-                    </modules>
 
                 </configuration>
             </plugin>

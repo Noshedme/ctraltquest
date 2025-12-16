@@ -1,22 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.ProgressBar?>
-<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.media.MediaView?>
 
-<VBox alignment="CENTER" spacing="20"
-      style="-fx-background-color: #1A1A1A;"
-      xmlns="http://javafx.com/javafx/21"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.ctrlaltquest.controller.SplashController">
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.ctrlaltquest.controller.SplashController"
+           stylesheets="@/css/splash.css"
+           prefWidth="640"
+           prefHeight="360">
 
-    <!-- EL fx:id DEBE LLAMARSE Igual que en el controller -->
-    <ImageView fx:id="logoView"
-               fitWidth="300"
-               preserveRatio="true" />
+    <!-- VIDEO -->
+    <MediaView fx:id="mediaView"
+               fitWidth="640"
+               fitHeight="360"
+               preserveRatio="false" />
 
-    <ProgressBar fx:id="progressBar"
-                 prefWidth="300"
-                 style="-fx-accent: #8A2BE2;" />
+    <!-- UI -->
+    <VBox alignment="BOTTOM_CENTER"
+          prefWidth="640"
+          prefHeight="360"
+          spacing="12"
+          style="-fx-padding: 0 0 20 0;">
 
-</VBox>
+        <ProgressBar fx:id="progressBar"
+                     prefWidth="420"/>
+    </VBox>
+
+</StackPane>

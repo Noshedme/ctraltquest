@@ -1,0 +1,26 @@
+.root {
+    -fx-background-color: #0b0b12;
+}
+
+/* Barra pixel */
+.progress-bar {
+    -fx-accent: linear-gradient(
+        from 0% 0% to 100% 0%,
+        #a855f7,
+        #7c3aed,
+        #a855f7
+    );
+    -fx-border-color: #a855f7;
+    -fx-border-width: 2;
+    -fx-background-radius: 0;
+}
+
+.progress-bar .bar {
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+}
+
+.progress-bar .track {
+    -fx-background-radius: 0;
+    -fx-background-color: #111;
+}

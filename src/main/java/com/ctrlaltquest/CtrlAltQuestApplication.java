@@ -1,12 +1,15 @@
 // src/main/java/com/ctrlaltquest/CtrlAltQuestApplication.java
 package com.ctrlaltquest;
 
+import com.ctrlaltquest.controller.SplashController;
+import javafx.animation.FadeTransition;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -26,39 +29,59 @@ public class CtrlAltQuestApplication extends Application {
     @Override
     public void start(Stage primaryStage) {
 
-        // Ocultar la ventana vacía inicial
+        // Ocultar ventana inicial vacía
         primaryStage.hide();
 
-        // ===== 1. Iniciar Spring Boot =====
+        // 1. Iniciar Spring Boot
         context = SpringApplication.run(CtrlAltQuestApplication.class);
 
         try {
-            // ===== 2. Cargar SPLASH =====
-            FXMLLoader splashLoader = new FXMLLoader(getClass().getResource("/fxml/splash.fxml"));
+            // 2. Cargar SPLASH
+            FXMLLoader splashLoader =
+                    new FXMLLoader(getClass().getResource("/fxml/splash.fxml"));
             Parent splashRoot = splashLoader.load();
 
-            var splashController = splashLoader.getController();
+            SplashController splashController = splashLoader.getController();
+
+            Scene splashScene = new Scene(splashRoot);
 
             Stage splashStage = new Stage();
-            splashStage.setScene(new Scene(splashRoot));
+            splashStage.setScene(splashScene);
             splashStage.setTitle("Cargando Ctrl+Alt+Quest...");
             splashStage.setResizable(false);
+            splashStage.centerOnScreen();
             splashStage.show();
 
-            // ===== 3. Animación de carga =====
+            // 3. PROGRESO CONTROLADO DESDE AQUÍ
             new Thread(() -> {
                 for (int i = 0; i <= 100; i++) {
-                    int progress = i;
-                    try { Thread.sleep(60); } catch (InterruptedException ignored) {}
+                    final double value = i / 100.0;
+
+                    try {
+                        Thread.sleep(45);
+                    } catch (InterruptedException ignored) {}
 
                     Platform.runLater(() ->
-                        splashController.getProgressBar().setProgress(progress / 100.0)
+                            splashController.setProgress(value)
                     );
                 }
 
                 Platform.runLater(() -> {
-                    splashStage.close();
-                    showMainLogin();
+                    // ✨ Fade elegante antes de pasar al login
+                    FadeTransition fade = new FadeTransition(
+                            Duration.millis(600),
+                            splashRoot
+                    );
+                    fade.setFromValue(1);
+                    fade.setToValue(0);
+
+                    fade.setOnFinished(e -> {
+                        splashController.stopEffects();
+                        splashStage.close();
+                        showMainLogin();
+                    });
+
+                    fade.play();
                 });
 
             }).start();
@@ -70,7 +93,8 @@ public class CtrlAltQuestApplication extends Application {
 
     private void showMainLogin() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/login.fxml"));
+            FXMLLoader loader =
+                    new FXMLLoader(getClass().getResource("/fxml/login.fxml"));
             loader.setControllerFactory(context::getBean);
 
             Scene scene = new Scene(loader.load(), 800, 600);
@@ -78,6 +102,7 @@ public class CtrlAltQuestApplication extends Application {
             Stage stage = new Stage();
             stage.setScene(scene);
             stage.setTitle("Ctrl+Alt+Quest - Iniciar Sesión");
+            stage.centerOnScreen();
             stage.show();
 
         } catch (IOException e) {
