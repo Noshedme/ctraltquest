@@ -12,7 +12,14 @@ Una app desktop gamificada que convierte el uso de tu PC en una aventura RPG. Re
 1. Clona el repo.
 2. Abre en VS Code o IntelliJ.
 3. Ejecuta `mvn clean install` para dependencias.
-4. Lanza la app con `mvn spring-boot:run` o desde IDE.
+4. Exporta las credenciales de la base de datos:
+   ```bash
+   export DB_USER=tu_usuario
+   export DB_PASSWORD=tu_password
+   ```
+5. (Opcional) Si usas perfiles de Spring, crea `src/main/resources/application-local.properties`
+   con tus valores locales y activa el perfil `local` al ejecutar la app.
+6. Lanza la app con `mvn spring-boot:run` o desde IDE.
 
 ## Pendiente
 - Implementar monitoreo dinámico.
