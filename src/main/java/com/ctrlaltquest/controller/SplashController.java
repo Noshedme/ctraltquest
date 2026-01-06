@@ -1,6 +1,7 @@
 package com.ctrlaltquest.controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
@@ -14,6 +15,9 @@ public class SplashController {
 
     @FXML
     private MediaView mediaView;
+
+    @FXML
+    private Label loadingLabel;
 
     private MediaPlayer mediaPlayer;
     private AudioClip loadingSound;
@@ -40,15 +44,23 @@ public class SplashController {
 
         // 🔹 estado inicial visible
         progressBar.setProgress(0);
+        setLoadingLabel(0);
     }
 
     // 🔥 ESTE MÉTODO ES LA CLAVE
     public void setProgress(double value) {
         progressBar.setProgress(value);
+        setLoadingLabel((int) Math.round(value * 100));
     }
 
     public void stopEffects() {
         if (mediaPlayer != null) mediaPlayer.stop();
         if (loadingSound != null) loadingSound.stop();
+    }
+
+    private void setLoadingLabel(int percent) {
+        if (loadingLabel != null) {
+            loadingLabel.setText("Invocando aventura... " + percent + "%");
+        }
     }
 }

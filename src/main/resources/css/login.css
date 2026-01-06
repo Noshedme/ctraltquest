@@ -1,0 +1,45 @@
+.login-root {
+    -fx-background-color: #0b0b12;
+    -fx-padding: 40;
+    -fx-spacing: 15;
+}
+
+.login-title {
+    -fx-text-fill: #fcd34d;
+    -fx-font-size: 26px;
+    -fx-font-family: "Monospaced";
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.7), 6, 0.6, 0, 3);
+}
+
+.login-field {
+    -fx-background-color: #151521;
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-border-color: #a855f7;
+    -fx-border-width: 2;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 14px;
+}
+
+.login-button {
+    -fx-background-color: #a855f7;
+    -fx-text-fill: #0b0b12;
+    -fx-border-color: #fcd34d;
+    -fx-border-width: 2;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 14px;
+    -fx-padding: 8 18;
+}
+
+.login-button:hover {
+    -fx-background-color: #c084fc;
+}
+
+.hyperlink {
+    -fx-text-fill: #a855f7;
+    -fx-font-family: "Monospaced";
+}

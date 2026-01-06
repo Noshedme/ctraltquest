@@ -2,6 +2,13 @@
     -fx-background-color: #0b0b12;
 }
 
+.loading-label {
+    -fx-text-fill: #fcd34d;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.7), 4, 0.6, 0, 2);
+}
+
 /* Barra pixel */
 .progress-bar {
     -fx-accent: linear-gradient(
