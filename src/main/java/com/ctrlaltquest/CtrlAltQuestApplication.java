@@ -54,12 +54,17 @@ public class CtrlAltQuestApplication extends Application {
 
             // 3. PROGRESO CONTROLADO DESDE AQUÍ
             new Thread(() -> {
-                for (int i = 0; i <= 100; i++) {
-                    final double value = i / 100.0;
+                final int totalSteps = 100;
+                final long totalDurationMs = 8500;
+                final long stepDelayMs = totalDurationMs / totalSteps;
+
+                for (int i = 0; i <= totalSteps; i++) {
+                    final double value = i / (double) totalSteps;
 
                     try {
-                        Thread.sleep(45);
-                    } catch (InterruptedException ignored) {}
+                        Thread.sleep(stepDelayMs);
+                    } catch (InterruptedException ignored) {
+                    }
 
                     Platform.runLater(() ->
                             splashController.setProgress(value)
@@ -97,13 +102,20 @@ public class CtrlAltQuestApplication extends Application {
                     new FXMLLoader(getClass().getResource("/fxml/login.fxml"));
             loader.setControllerFactory(context::getBean);
 
-            Scene scene = new Scene(loader.load(), 800, 600);
+            Parent root = loader.load();
+            root.setOpacity(0);
+            Scene scene = new Scene(root, 800, 600);
 
             Stage stage = new Stage();
             stage.setScene(scene);
             stage.setTitle("Ctrl+Alt+Quest - Iniciar Sesión");
             stage.centerOnScreen();
             stage.show();
+
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(600), root);
+            fadeIn.setFromValue(0);
+            fadeIn.setToValue(1);
+            fadeIn.play();
 
         } catch (IOException e) {
             e.printStackTrace();

@@ -7,22 +7,25 @@
 
 <VBox spacing="15" alignment="CENTER"
       xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.ctrlaltquest.controller.LoginController">
+      fx:controller="com.ctrlaltquest.controller.LoginController"
+      stylesheets="@/css/login.css"
+      styleClass="login-root">
 
     <padding>
         <Insets top="40" bottom="40" left="40" right="40"/>
     </padding>
 
     <Label text="Ctrl+Alt+Quest"
-           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+           styleClass="login-title"/>
 
-    <TextField fx:id="usernameField" promptText="Usuario"/>
-    <PasswordField fx:id="passwordField" promptText="Contraseña"/>
+    <TextField fx:id="usernameField" promptText="Usuario" styleClass="login-field"/>
+    <PasswordField fx:id="passwordField" promptText="Contraseña" styleClass="login-field"/>
 
     <!-- 🔊 añadimos fx:id -->
     <Button fx:id="loginButton"
             text="Iniciar Sesión"
-            onAction="#onLogin"/>
+            onAction="#onLogin"
+            styleClass="login-button"/>
 
     <Hyperlink fx:id="registerLink"
                text="Crear cuenta"
